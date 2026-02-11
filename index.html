@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Happy Valentine My Pukuu ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #ff4e50, #fc913a);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 2;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        h1 {
+            color: #ff4e50;
+        }
+
+        p {
+            font-size: 18px;
+            color: #444;
+        }
+
+        .heart-beat {
+            font-size: 50px;
+            animation: beat 1s infinite;
+            color: red;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            background: #ff4e50;
+            color: white;
+            font-size: 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: #fc913a;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            color: rgba(255, 0, 0, 0.7);
+            font-size: 20px;
+            animation: floatUp 8s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-110vh); opacity: 0; }
+        }
+
+        @keyframes beat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <div class="heart-beat">❤️</div>
+    <h1>Happy Valentine My Pukuu 💕</h1>
+    <p>You are the most beautiful part of my life.</p>
+    <p>I am so lucky to have you. ❤️</p>
+    <p>I Love you so much. ❤️</p>
+
+    <button onclick="showLove()">Love You Baby 💌</button>
+</div>
+
+<script>
+    function showLove() {
+        alert("Happy Valentines Day ❤️ - Bibek");
+        document.getElementById("bgMusic").play();
+    }
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("floating-heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 15 + "px";
+        heart.style.animationDuration = Math.random() * 5 + 5 + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 8000);
+    }
+
+    setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
